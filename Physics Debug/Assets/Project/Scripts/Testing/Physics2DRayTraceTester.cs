@@ -19,6 +19,8 @@ public class Physics2DRayTraceTester : MonoBehaviour
         //}
 
         var hits = DebugPhysics2D.RaycastAll(transform.position, transform.right, settings);
+        Physics.Linecast(transform.position,  Vector2.up);
     }
 
 }
+  
