@@ -31,5 +31,26 @@ namespace DebugPhysics
                 Debug.DrawLine(p1, p2, color, duration);
             }
         }
+
+        public static void DrawCircle(Vector3 center, float radius, Color color, float duration = 0f, int segments = 32)
+        {
+            if (segments < 3 || radius <= 0f) return;
+
+            float angleStep = Mathf.PI * 2f / segments;
+            Vector2 prevPoint = center + new Vector3(radius, 0f, 0f);
+
+            for (int i = 1; i <= segments; i++)
+            {
+                float angle = angleStep * i;
+                Vector2 nextPoint = center + new Vector3(
+                    Mathf.Cos(angle) * radius,
+                    Mathf.Sin(angle) * radius,
+                    0f
+                );
+
+                Debug.DrawLine(prevPoint, nextPoint, color, duration);
+                prevPoint = nextPoint;
+            }
+        }
     }
 }
