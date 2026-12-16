@@ -47,57 +47,6 @@ namespace DebugPhysics
         }
 
 
-        public static RaycastHit2D Raycast(Vector2 origin, Vector2 direction, float distance, int layerMask, float minDepth, DebugTraceSettings settings)
-        {
-            RaycastHit2D hit = Physics2D.Raycast(origin, direction, distance, layerMask, minDepth);
-#if UNITY_EDITOR
-            if (settings.Mode != DrawMode.None)
-            {
-                DrawRaycastDebug(hit, origin, direction, distance, settings);
-            }
-#endif
-            return hit;
-        }
-
-        public static RaycastHit2D Raycast(Vector2 origin, Vector2 direction, float distance, int layerMask, float minDepth, float maxDepth, DebugTraceSettings settings)
-        {
-            RaycastHit2D hit = Physics2D.Raycast(origin, direction, distance, layerMask, minDepth, maxDepth);
-#if UNITY_EDITOR
-            if (settings.Mode != DrawMode.None)
-            {
-                DrawRaycastDebug(hit, origin, direction, distance, settings);
-            }
-#endif
-            return hit;
-        }
-
-
-        public static int Raycast(Vector2 origin, Vector2 direction, ContactFilter2D contactFilter, RaycastHit2D[] results, [UnityEngine.Internal.DefaultValue("Mathf.Infinity")] float distance, DebugTraceSettings settings)
-        {
-            int hits = Physics2D.Raycast(origin, direction, contactFilter, results, distance);
-#if UNITY_EDITOR
-            if (settings.Mode != DrawMode.None)
-            {
-                DrawRaycastDebugMulti(results, origin, direction, distance, hits, settings);
-            }
-#endif
-            return hits;
-        }
-
-        public static int Raycast(Vector2 origin, Vector2 direction, ContactFilter2D contactFilter, List<RaycastHit2D> results, float distance, DebugTraceSettings settings)
-        {
-            int hits = Physics2D.Raycast(origin, direction, contactFilter, results, distance);
-#if UNITY_EDITOR
-            if (settings.Mode != DrawMode.None)
-            {
-                DrawRaycastDebugMulti(results, origin, direction, distance, hits, settings);
-            }
-#endif
-            return hits;
-        }
-
-
-
         public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, DebugTraceSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction);
@@ -126,30 +75,6 @@ namespace DebugPhysics
         public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, float distance, int layerMask, DebugTraceSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, distance, layerMask);
-#if UNITY_EDITOR
-            if (settings.Mode != DrawMode.None)
-            {
-                DrawRaycastDebugMulti(hits, origin, direction, distance, hits.Length, settings);
-            }
-#endif
-            return hits;
-        }
-
-        public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, float distance, int layerMask, float minDepth, DebugTraceSettings settings)
-        {
-            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, distance, layerMask, minDepth);
-#if UNITY_EDITOR
-            if (settings.Mode != DrawMode.None)
-            {
-                DrawRaycastDebugMulti(hits, origin, direction, distance, hits.Length, settings);
-            }
-#endif
-            return hits;
-        }
-
-        public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, [UnityEngine.Internal.DefaultValue("Mathf.Infinity")] float distance, [UnityEngine.Internal.DefaultValue("DefaultRaycastLayers")] int layerMask, [UnityEngine.Internal.DefaultValue("-Mathf.Infinity")] float minDepth, [UnityEngine.Internal.DefaultValue("Mathf.Infinity")] float maxDepth, DebugTraceSettings settings)
-        {
-            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, distance, layerMask, minDepth, maxDepth);
 #if UNITY_EDITOR
             if (settings.Mode != DrawMode.None)
             {
