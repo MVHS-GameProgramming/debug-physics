@@ -66,5 +66,36 @@ namespace DebugPhysics
             Debug.DrawLine(bottomRight, bottomLeft, color, duration);
             Debug.DrawLine(bottomLeft, topLeft, color, duration);
         }
+
+        public static void DrawCapsule2D(Vector2 center, Vector2 size, CapsuleDirection2D direction, float angleDeg, Color color, float duration = 0f, int endSegments = 32)
+        {
+            bool isVertical = direction == CapsuleDirection2D.Vertical;
+            float radius = (isVertical ? size.x : size.y) * 0.5f;
+            float totalLength = isVertical ? size.y : size.x;
+            float straightHalf = Mathf.Max(0f, (totalLength * 0.5f) - radius);
+
+            Quaternion rot = Quaternion.Euler(0, 0, angleDeg);
+            Vector2 axis = rot * (isVertical ? Vector2.up : Vector2.right);
+            Vector2 perp = new Vector2(axis.y, -axis.x);
+
+            Vector2 capA = center + axis * straightHalf;
+            Vector2 capB = center - axis * straightHalf;
+
+            Debug.DrawLine(capA + perp * radius, capB + perp * radius, color, duration);
+            Debug.DrawLine(capA - perp * radius, capB - perp * radius, color, duration);
+
+            float startAngle = Mathf.Atan2(perp.y, perp.x);
+            for (int i = 0; i < endSegments; i++)
+            {
+                float a0 = startAngle + (Mathf.PI * i / endSegments);
+                float a1 = startAngle + (Mathf.PI * (i + 1) / endSegments);
+
+                Vector2 p0 = new Vector2(Mathf.Cos(a0), Mathf.Sin(a0)) * radius;
+                Vector2 p1 = new Vector2(Mathf.Cos(a1), Mathf.Sin(a1)) * radius;
+
+                Debug.DrawLine(capA + p0, capA + p1, color, duration);
+                Debug.DrawLine(capB - p0, capB - p1, color, duration);
+            }
+        }
     }
 }
