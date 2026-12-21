@@ -50,5 +50,21 @@ namespace DebugPhysics
                 prevPoint = nextPoint;
             }
         }
+
+        public static void DrawBox2D(Vector2 center, Vector2 size, float angleDegrees, Color color, float duration = 0f)
+        {
+            Quaternion rotation = Quaternion.Euler(0f, 0f, angleDegrees);
+            Vector2 halfSize = size * 0.5f;
+
+            Vector2 topLeft = center + (Vector2)(rotation * new Vector2(-halfSize.x, halfSize.y));
+            Vector2 topRight = center + (Vector2)(rotation * new Vector2(halfSize.x, halfSize.y));
+            Vector2 bottomRight = center + (Vector2)(rotation * new Vector2(halfSize.x, -halfSize.y));
+            Vector2 bottomLeft = center + (Vector2)(rotation * new Vector2(-halfSize.x, -halfSize.y));
+
+            Debug.DrawLine(topLeft, topRight, color, duration);
+            Debug.DrawLine(topRight, bottomRight, color, duration);
+            Debug.DrawLine(bottomRight, bottomLeft, color, duration);
+            Debug.DrawLine(bottomLeft, topLeft, color, duration);
+        }
     }
 }
