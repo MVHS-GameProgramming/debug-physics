@@ -30,38 +30,30 @@ namespace DebugPhysics
 
         private static void DrawCircleCastDebug(RaycastHit2D hit, Vector2 origin, float radius, Vector2 direction, float distance, DebugTraceSettings settings)
         {
-            Vector2 endPoint = origin + direction.normalized * GetDrawDistance(distance, hit);
+            direction.Normalize();
+            Vector2 endPoint = origin + direction * GetDrawDistance(distance, hit);
+            Vector2 offset = Vector2.Perpendicular(direction) * radius;
             float drawDuration = GetDrawDuration(settings);
-
 
             if (hit)
             {
-                Vector2 hitCentroid = origin + (direction * (hit.distance));
-                Vector2 hitDirection = (hit.point - origin).normalized;
-                hitDirection = Vector2.Perpendicular(hitDirection);
-
                 DebugDrawExtension.DrawCircle(origin, radius, settings.HitColor, drawDuration);
-                DebugDrawExtension.DrawCircle(hitCentroid, radius, settings.HitColor, drawDuration);
-                Debug.DrawLine(origin + hitDirection * radius, hitCentroid + hitDirection * radius, settings.HitColor, drawDuration);
-                Debug.DrawLine(origin - hitDirection * radius, hitCentroid - hitDirection * radius, settings.HitColor, drawDuration);
+                DebugDrawExtension.DrawCircle(hit.centroid, radius, settings.HitColor, drawDuration);
+                Debug.DrawLine(origin + offset, hit.centroid + offset, settings.HitColor, drawDuration);
+                Debug.DrawLine(origin - offset, hit.centroid - offset, settings.HitColor, drawDuration);
 
                 DebugDrawExtension.DrawSphere(hit.point, settings.HitPointRadius, Color.yellow, drawDuration);
 
-                Debug.DrawLine(hitCentroid + hitDirection * radius, endPoint + hitDirection * radius, settings.MissColor, drawDuration);
-                Debug.DrawLine(hitCentroid - hitDirection * radius, endPoint - hitDirection * radius, settings.MissColor, drawDuration);
+                Debug.DrawLine(hit.centroid + offset, endPoint + offset, settings.MissColor, drawDuration);
+                Debug.DrawLine(hit.centroid - offset, endPoint - offset, settings.MissColor, drawDuration);
                 DebugDrawExtension.DrawCircle(endPoint, radius, settings.MissColor, drawDuration);
-
             }
             else
             {
-                Vector2 hitCentroid = origin + (direction * (distance));
-                Vector2 traceDirection = Vector2.Perpendicular(direction);
-
                 DebugDrawExtension.DrawCircle(origin, radius, settings.MissColor, drawDuration);
                 DebugDrawExtension.DrawCircle(endPoint, radius, settings.MissColor, drawDuration);
-                Debug.DrawLine(origin + traceDirection * radius, hitCentroid + traceDirection * radius, settings.MissColor, drawDuration);
-                Debug.DrawLine(origin - traceDirection * radius, hitCentroid - traceDirection * radius, settings.MissColor, drawDuration);
-
+                Debug.DrawLine(origin + offset, endPoint + offset, settings.MissColor, drawDuration);
+                Debug.DrawLine(origin - offset, endPoint - offset, settings.MissColor, drawDuration);
             }
 
         }
