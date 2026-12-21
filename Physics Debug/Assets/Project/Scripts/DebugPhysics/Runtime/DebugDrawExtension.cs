@@ -8,6 +8,8 @@ namespace DebugPhysics
     {
         public static void DrawSphere(Vector3 center, float radius, Color color, float duration = 0f, int segments = 16)
         {
+            if (segments < 3 || radius <= 0f) return;
+
             float step = 360f / segments;
 
             for (int i = 0; i < segments; i++)
@@ -32,21 +34,17 @@ namespace DebugPhysics
             }
         }
 
-        public static void DrawCircle(Vector3 center, float radius, Color color, float duration = 0f, int segments = 32)
+        public static void DrawCircle(Vector2 center, float radius, Color color, float duration = 0f, int segments = 32)
         {
             if (segments < 3 || radius <= 0f) return;
 
             float angleStep = Mathf.PI * 2f / segments;
-            Vector2 prevPoint = center + new Vector3(radius, 0f, 0f);
+            Vector2 prevPoint = center + new Vector2(radius, 0f);
 
             for (int i = 1; i <= segments; i++)
             {
                 float angle = angleStep * i;
-                Vector2 nextPoint = center + new Vector3(
-                    Mathf.Cos(angle) * radius,
-                    Mathf.Sin(angle) * radius,
-                    0f
-                );
+                Vector2 nextPoint = center + new Vector2(Mathf.Cos(angle) * radius, Mathf.Sin(angle) * radius);
 
                 Debug.DrawLine(prevPoint, nextPoint, color, duration);
                 prevPoint = nextPoint;

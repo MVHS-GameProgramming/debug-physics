@@ -13,6 +13,6 @@ public class PhysicsCircleCastTester : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        DebugPhysics2D.CircleCast(transform.position, radius, transform.right, distance, traceSettings);
+        DebugPhysics2D.CircleCastAll(transform.position, radius, transform.right, traceSettings);
     }
 }
