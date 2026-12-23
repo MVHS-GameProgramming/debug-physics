@@ -14,9 +14,9 @@ public class Physics2DLineTraceTester : MonoBehaviour
 
     public LayerMask m_Test3LayerMask;
 
-    public DebugTraceSettings settings1 = DebugTraceSettings.Default;
-    public DebugTraceSettings settings2 = DebugTraceSettings.Default;
-    public DebugTraceSettings settings3 = DebugTraceSettings.Default;
+    public DebugDrawSettings settings1 = DebugDrawSettings.Default;
+    public DebugDrawSettings settings2 = DebugDrawSettings.Default;
+    public DebugDrawSettings settings3 = DebugDrawSettings.Default;
 
 
     private void Update()

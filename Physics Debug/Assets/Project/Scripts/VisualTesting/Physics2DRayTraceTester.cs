@@ -7,7 +7,7 @@ public class Physics2DRayTraceTester : MonoBehaviour
 
     public float m_TraceDistance = 1000;
 
-    public DebugTraceSettings settings = DebugTraceSettings.Default;
+    public DebugDrawSettings settings = DebugDrawSettings.Default;
 
 
     private void Update()

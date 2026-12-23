@@ -14,7 +14,7 @@ namespace DebugPhysics
         private const float PERSISTENT_DRAW_TIME = 1000f;
 
 
-        private static float GetDrawDuration(DebugTraceSettings settings)
+        private static float GetDrawDuration(DebugDrawSettings settings)
         {
             switch (settings.Mode)
             {

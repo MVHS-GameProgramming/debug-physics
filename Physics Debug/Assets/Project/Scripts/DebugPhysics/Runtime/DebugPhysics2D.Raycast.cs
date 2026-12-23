@@ -8,7 +8,7 @@ namespace DebugPhysics
     public static partial class DebugPhysics2D
     {
 
-        public static RaycastHit2D Raycast(Vector2 origin, Vector2 direction, DebugTraceSettings settings)
+        public static RaycastHit2D Raycast(Vector2 origin, Vector2 direction, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.Raycast(origin, direction);
 #if UNITY_EDITOR
@@ -21,7 +21,7 @@ namespace DebugPhysics
         }
 
 
-        public static RaycastHit2D Raycast(Vector2 origin, Vector2 direction, float distance, DebugTraceSettings settings)
+        public static RaycastHit2D Raycast(Vector2 origin, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.Raycast(origin, direction, distance);
 #if UNITY_EDITOR
@@ -34,7 +34,7 @@ namespace DebugPhysics
         }
 
 
-        public static RaycastHit2D Raycast(Vector2 origin, Vector2 direction, float distance, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D Raycast(Vector2 origin, Vector2 direction, float distance, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.Raycast(origin, direction, distance, layerMask);
 #if UNITY_EDITOR
@@ -47,7 +47,7 @@ namespace DebugPhysics
         }
 
 
-        public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, DebugTraceSettings settings)
+        public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction);
 #if UNITY_EDITOR
@@ -60,7 +60,7 @@ namespace DebugPhysics
         }
 
 
-        public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, float distance, DebugTraceSettings settings)
+        public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, distance);
 #if UNITY_EDITOR
@@ -72,7 +72,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, float distance, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D[] RaycastAll(Vector2 origin, Vector2 direction, float distance, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, distance, layerMask);
 #if UNITY_EDITOR
@@ -84,7 +84,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        private static void DrawRaycastDebug(RaycastHit2D hit, Vector2 origin, Vector2 direction, float distance, DebugTraceSettings settings)
+        private static void DrawRaycastDebug(RaycastHit2D hit, Vector2 origin, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             Vector2 endPoint = origin + direction.normalized * GetDrawDistance(distance, hit);
             float drawDuration = GetDrawDuration(settings);
@@ -102,7 +102,7 @@ namespace DebugPhysics
         }
 
 
-        private static void DrawRaycastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 origin, Vector2 direction, float distance, int hitCount, DebugTraceSettings settings)
+        private static void DrawRaycastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 origin, Vector2 direction, float distance, int hitCount, DebugDrawSettings settings)
         {
             Vector2 endPoint = origin + direction.normalized * GetDrawDistance(distance, hits, hitCount);
             float drawDuration = GetDrawDuration(settings);

@@ -18,7 +18,7 @@ public class Physics2DCapsuleCastTester : MonoBehaviour
 
 
 
-    public DebugTraceSettings traceSettings = DebugTraceSettings.Default;
+    public DebugDrawSettings traceSettings = DebugDrawSettings.Default;
 
 
     // Update is called once per frame
