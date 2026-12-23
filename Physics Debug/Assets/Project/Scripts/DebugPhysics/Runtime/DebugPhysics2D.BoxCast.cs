@@ -5,7 +5,7 @@ namespace DebugPhysics
 {
     public static partial class DebugPhysics2D
     {
-        public static RaycastHit2D BoxCast(Vector2 origin, Vector2 size, float angle, Vector2 direction, DebugTraceSettings settings)
+        public static RaycastHit2D BoxCast(Vector2 origin, Vector2 size, float angle, Vector2 direction, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.BoxCast(origin, size, angle, direction, float.PositiveInfinity);
 #if UNITY_EDITOR
@@ -17,7 +17,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D BoxCast(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, DebugTraceSettings settings)
+        public static RaycastHit2D BoxCast(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.BoxCast(origin, size, angle, direction, distance);
 #if UNITY_EDITOR
@@ -29,7 +29,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D BoxCast(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D BoxCast(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.BoxCast(origin, size, angle, direction, distance, layerMask);
 #if UNITY_EDITOR
@@ -41,7 +41,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D[] BoxCastAll(Vector2 origin, Vector2 size, float angle, Vector2 direction, DebugTraceSettings settings)
+        public static RaycastHit2D[] BoxCastAll(Vector2 origin, Vector2 size, float angle, Vector2 direction, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.BoxCastAll(origin, size, angle, direction, float.PositiveInfinity);
 #if UNITY_EDITOR
@@ -53,7 +53,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        public static RaycastHit2D[] BoxCastAll(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, DebugTraceSettings settings)
+        public static RaycastHit2D[] BoxCastAll(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.BoxCastAll(origin, size, angle, direction, distance);
 #if UNITY_EDITOR
@@ -65,7 +65,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        public static RaycastHit2D[] BoxCastAll(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D[] BoxCastAll(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.BoxCastAll(origin, size, angle, direction, distance, layerMask);
 #if UNITY_EDITOR
@@ -80,7 +80,7 @@ namespace DebugPhysics
 
 
 
-        private static void DrawBoxCastDebug(RaycastHit2D hit, Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, DebugTraceSettings settings)
+        private static void DrawBoxCastDebug(RaycastHit2D hit, Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             direction.Normalize();
 
@@ -107,7 +107,7 @@ namespace DebugPhysics
             }
         }
 
-        private static void DrawBoxCastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, int hitCount, DebugTraceSettings settings)
+        private static void DrawBoxCastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, int hitCount, DebugDrawSettings settings)
         {
             direction.Normalize();
 

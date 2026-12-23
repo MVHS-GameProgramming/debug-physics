@@ -7,7 +7,7 @@ namespace DebugPhysics
     public enum DrawMode {None, ForOneFrame, ForDuration, Persistent }
 
     [Serializable]
-    public struct DebugTraceSettings
+    public struct DebugDrawSettings
     {
         public DrawMode Mode;
         public float Duration;
@@ -17,7 +17,7 @@ namespace DebugPhysics
         [Min(0.001f)]
         public float HitPointRadius;
 
-        public static DebugTraceSettings Default => new()
+        public static DebugDrawSettings Default => new()
         {
             Mode = DrawMode.None,
             Duration = 0f,

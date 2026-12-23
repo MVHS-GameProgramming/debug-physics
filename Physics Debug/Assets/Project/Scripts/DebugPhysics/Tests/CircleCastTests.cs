@@ -7,7 +7,7 @@ namespace DebugPhysics.Tests
     {
         private GameObject m_Target;
         private BoxCollider2D m_Collider;
-        private DebugTraceSettings m_Settings;
+        private DebugDrawSettings m_Settings;
 
         [SetUp]
         public void Setup()
@@ -18,7 +18,7 @@ namespace DebugPhysics.Tests
             m_Collider = m_Target.AddComponent<BoxCollider2D>();
             m_Collider.size = Vector2.one;
 
-            m_Settings = DebugTraceSettings.Default;
+            m_Settings = DebugDrawSettings.Default;
             m_Settings.Mode = DrawMode.ForOneFrame;
 
             Physics2D.SyncTransforms();

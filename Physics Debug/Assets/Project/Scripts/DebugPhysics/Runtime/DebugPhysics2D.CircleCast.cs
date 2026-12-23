@@ -5,7 +5,7 @@ namespace DebugPhysics
 {
     public static partial class DebugPhysics2D
     {
-        public static RaycastHit2D CircleCast(Vector2 origin, float radius, Vector2 direction, DebugTraceSettings settings)
+        public static RaycastHit2D CircleCast(Vector2 origin, float radius, Vector2 direction, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.CircleCast(origin, radius, direction);
 #if UNITY_EDITOR
@@ -17,7 +17,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D CircleCast(Vector2 origin, float radius, Vector2 direction, float distance, DebugTraceSettings settings)
+        public static RaycastHit2D CircleCast(Vector2 origin, float radius, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.CircleCast(origin, radius, direction, distance);
 #if UNITY_EDITOR
@@ -29,7 +29,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D CircleCast(Vector2 origin, float radius, Vector2 direction, float distance, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D CircleCast(Vector2 origin, float radius, Vector2 direction, float distance, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.CircleCast(origin, radius, direction, distance, layerMask);
 #if UNITY_EDITOR
@@ -41,7 +41,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D[] CircleCastAll(Vector2 origin, float radius, Vector2 direction, DebugTraceSettings settings)
+        public static RaycastHit2D[] CircleCastAll(Vector2 origin, float radius, Vector2 direction, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.CircleCastAll(origin, radius, direction);
 #if UNITY_EDITOR
@@ -53,7 +53,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        public static RaycastHit2D[] CircleCastAll(Vector2 origin, float radius, Vector2 direction, float distance, DebugTraceSettings settings)
+        public static RaycastHit2D[] CircleCastAll(Vector2 origin, float radius, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.CircleCastAll(origin, radius, direction, distance);
 #if UNITY_EDITOR
@@ -65,7 +65,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        public static RaycastHit2D[] CircleCastAll(Vector2 origin, float radius, Vector2 direction, float distance, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D[] CircleCastAll(Vector2 origin, float radius, Vector2 direction, float distance, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.CircleCastAll(origin, radius, direction, distance, layerMask);
 #if UNITY_EDITOR
@@ -77,7 +77,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        private static void DrawCircleCastDebug(RaycastHit2D hit, Vector2 origin, float radius, Vector2 direction, float distance, DebugTraceSettings settings)
+        private static void DrawCircleCastDebug(RaycastHit2D hit, Vector2 origin, float radius, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             direction.Normalize();
             Vector2 endPoint = origin + direction * GetDrawDistance(distance, hit);
@@ -107,7 +107,7 @@ namespace DebugPhysics
 
         }
 
-        private static void DrawCircleCastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 origin, float radius, Vector2 direction, float distance, int hitCount, DebugTraceSettings settings)
+        private static void DrawCircleCastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 origin, float radius, Vector2 direction, float distance, int hitCount, DebugDrawSettings settings)
         {
             direction.Normalize();
             Vector2 endPoint = origin + direction * GetDrawDistance(distance, hits, hitCount);

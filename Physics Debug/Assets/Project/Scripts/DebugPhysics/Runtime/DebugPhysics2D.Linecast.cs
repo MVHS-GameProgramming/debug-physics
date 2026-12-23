@@ -8,7 +8,7 @@ namespace DebugPhysics
 
     public static partial class DebugPhysics2D
     {
-        public static RaycastHit2D Linecast(Vector2 start, Vector2 end, DebugTraceSettings settings)
+        public static RaycastHit2D Linecast(Vector2 start, Vector2 end, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.Linecast(start, end);
 #if UNITY_EDITOR
@@ -20,7 +20,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D Linecast(Vector2 start, Vector2 end, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D Linecast(Vector2 start, Vector2 end, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.Linecast(start, end, layerMask);
 #if UNITY_EDITOR
@@ -32,7 +32,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D[] LinecastAll(Vector2 start, Vector2 end, DebugTraceSettings settings)
+        public static RaycastHit2D[] LinecastAll(Vector2 start, Vector2 end, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.LinecastAll(start, end);
 #if UNITY_EDITOR
@@ -44,7 +44,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        public static RaycastHit2D[] LinecastAll(Vector2 start, Vector2 end, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D[] LinecastAll(Vector2 start, Vector2 end, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.LinecastAll(start, end, layerMask);
 #if UNITY_EDITOR
@@ -57,7 +57,7 @@ namespace DebugPhysics
         }
 
 
-        private static void DrawLinecastDebug(RaycastHit2D hit, Vector2 start, Vector2 end, DebugTraceSettings settings)
+        private static void DrawLinecastDebug(RaycastHit2D hit, Vector2 start, Vector2 end, DebugDrawSettings settings)
         { 
             float drawDuration = GetDrawDuration(settings);
 
@@ -74,7 +74,7 @@ namespace DebugPhysics
         }
 
 
-        private static void DrawLinecastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 start, Vector2 end, int hitCount, DebugTraceSettings settings)
+        private static void DrawLinecastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 start, Vector2 end, int hitCount, DebugDrawSettings settings)
         {
             float drawDuration = GetDrawDuration(settings);
 

@@ -5,7 +5,7 @@ namespace DebugPhysics
 {
     public static partial class DebugPhysics2D
     {
-        public static RaycastHit2D CapsuleCast(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, DebugTraceSettings settings)
+        public static RaycastHit2D CapsuleCast(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.CapsuleCast(origin, size, capsuleDirection, angle, direction);
 #if UNITY_EDITOR
@@ -17,7 +17,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D CapsuleCast(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, DebugTraceSettings settings)
+        public static RaycastHit2D CapsuleCast(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.CapsuleCast(origin, size, capsuleDirection, angle, direction, distance);
 #if UNITY_EDITOR
@@ -29,7 +29,7 @@ namespace DebugPhysics
             return hit;
         }
 
-        public static RaycastHit2D CapsuleCast(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D CapsuleCast(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D hit = Physics2D.CapsuleCast(origin, size, capsuleDirection, angle, direction, distance, layerMask);
 #if UNITY_EDITOR
@@ -43,7 +43,7 @@ namespace DebugPhysics
 
 
 
-        public static RaycastHit2D[] CapsuleCastAll(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, DebugTraceSettings settings)
+        public static RaycastHit2D[] CapsuleCastAll(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.CapsuleCastAll(origin, size, capsuleDirection, angle, direction);
 #if UNITY_EDITOR
@@ -55,7 +55,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        public static RaycastHit2D[] CapsuleCastAll(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, DebugTraceSettings settings)
+        public static RaycastHit2D[] CapsuleCastAll(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.CapsuleCastAll(origin, size, capsuleDirection, angle, direction, distance);
 #if UNITY_EDITOR
@@ -67,7 +67,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        public static RaycastHit2D[] CapsuleCastAll(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, int layerMask, DebugTraceSettings settings)
+        public static RaycastHit2D[] CapsuleCastAll(Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, int layerMask, DebugDrawSettings settings)
         {
             RaycastHit2D[] hits = Physics2D.CapsuleCastAll(origin, size, capsuleDirection, angle, direction, distance, layerMask);
 #if UNITY_EDITOR
@@ -79,7 +79,7 @@ namespace DebugPhysics
             return hits;
         }
 
-        private static void DrawCaspuleCastDebug(RaycastHit2D hit, Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, DebugTraceSettings settings)
+        private static void DrawCaspuleCastDebug(RaycastHit2D hit, Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, DebugDrawSettings settings)
         {
             direction.Normalize();
 
@@ -106,7 +106,7 @@ namespace DebugPhysics
             }
         }
 
-        private static void DrawCaspuleCastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, int hitCount, DebugTraceSettings settings)
+        private static void DrawCaspuleCastDebugMulti(IReadOnlyList<RaycastHit2D> hits, Vector2 origin, Vector2 size, CapsuleDirection2D capsuleDirection, float angle, Vector2 direction, float distance, int hitCount, DebugDrawSettings settings)
         {
             direction.Normalize();
 
