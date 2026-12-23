@@ -1,9 +1,6 @@
 using System.Collections.Generic;
-using System.Xml.Serialization;
 using UnityEngine;
-using UnityEngine.UIElements;
-using static UnityEngine.LowLevelPhysics2D.PhysicsWorld;
-using static UnityEngine.UI.Image;
+
 
 namespace DebugPhysics
 {
